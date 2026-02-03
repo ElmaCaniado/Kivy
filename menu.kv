@@ -1,0 +1,210 @@
+#:import utils kivy.utils
+
+<WelcomeScreen>:
+    name: 'welcome'
+    BoxLayout:
+        orientation: 'vertical'
+        canvas.before:
+            Color:
+                rgba: 0.1, 0.1, 0.1, 1 
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        
+        Image:
+            source: 'FondoLogo.jpg'
+            size_hint: (1, 0.5)
+            allow_stretch: True
+            keep_ratio: True
+            
+        Label:
+            text: 'Los Asados del Macanon'
+            font_size: '28sp'
+            bold: True
+            color: 1, 0.8, 0, 1
+            size_hint_y: 0.2
+
+        Button:
+            text: 'ACERCA DE LA COCINA'
+            size_hint: (0.6, 0.1)
+            pos_hint: {'center_x': 0.5}
+            background_color: 0.8, 0.1, 0.1, 1
+            on_release: root.manager.current = 'acerca_de'
+
+        Button:
+            text: 'VER MENÚ'
+            size_hint: (0.6, 0.1)
+            pos_hint: {'center_x': 0.5}
+            background_color: 0.8, 0.1, 0.1, 1
+            on_release: root.manager.current = 'categories'
+ScrollView:
+
+<CategoryScreen>:
+    name: 'categories'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 10
+        canvas.before:
+            Color:
+                rgba: (0, 0, 0, 1)
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "Seleccione Categoría"
+            size_hint_y: 0.2
+            color: (1, 0.8, 0, 1)
+            bold: True
+
+        Button:
+            text: "PLATOS PRINCIPALES"
+            background_color: (0.8, 0, 0, 1)
+            on_release: app.mostrar_categoria("Comidas")
+            size_hint_y: 0.2
+            
+        Button:
+            text: "BEBIDAS"
+            background_color: (0.8, 0, 0, 1)
+            on_release: app.mostrar_categoria("Bebidas")
+            size_hint_y: 0.2
+            
+        Button:
+            text: "POSTRES"
+            background_color: (0.8, 0, 0, 1)
+            on_release: app.mostrar_categoria("Postres")
+            size_hint_y: 0.2
+            
+        Button:
+            text: "VOLVER"
+            size_hint_y: 0.1
+            on_release: root.manager.current = 'welcome'
+
+<ProductScreen>:
+    name: 'products'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 10
+        Label:
+            text: "Menú: " + root.category_name
+            size_hint_y: 0.1
+        ScrollView:
+            GridLayout:
+                id: container_prods
+                cols: 1
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: 5
+        BoxLayout:
+            size_hint_y: None
+            height: '50dp'
+            spacing: 10
+            Button:
+                text: "Atrás"
+                on_release: root.manager.current = 'categories'
+            Button:
+                text: "VER CARRITO (" + str(len(app.carrito)) + ")"
+                size_hint_y: None
+                height: '50dp'
+                background_color: (0.9, 0.7, 0.1, 1)
+                on_release: root.manager.current = 'carrito_ver'
+
+<CarritoScreen>:
+    name: 'carrito_ver'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        Label:
+            text: "TU PEDIDO"
+            font_size: '28sp'
+            size_hint_y: 0.1
+        ScrollView:
+            GridLayout:
+                id: container_carrito
+                cols: 1
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: 5
+        Label:
+            text: "TOTAL: L. " + str(root.total_pagar)
+            font_size: '24sp'
+            bold: True
+            size_hint_y: 0.1
+        Button:
+            text: "PAGAR AHORA" 
+            size_hint_y: 0.1
+            background_color: (0.1, 0.7, 0.3, 1)
+            on_release: app.procesar_pago()
+            disabled: True if len(app.carrito) == 0 else False
+        Button: 
+            text: "VACIAR CARRITO"
+            size_hint_y: 0.1
+            background_color: (0.1, 0.7, 0.3, 1)
+            on_release: root.vaciar_carrito()
+        Button:
+            text: "CONTINUAR COMPRANDO"
+            size_hint_y: 0.1
+            on_release: root.manager.current = 'categories'
+
+<ProductoItem>:
+    orientation: 'horizontal'
+    size_hint_y: None
+    height: '60dp'
+    Label:
+        text: root.p_nombre
+        halign: 'left'
+        text_size: self.size
+    Button:
+        text: "L. " + root.p_precio + " [Añadir]"
+        size_hint_x: 0.4
+        on_release: root.comprar()
+
+<ItemCarrito@BoxLayout>:
+    orientation: 'horizontal'
+    size_hint_y: None
+    height: '40dp'
+    p_nombre: ""
+    p_precio: ""
+    Label:
+        text: root.p_nombre
+        halign: 'left'
+        text_size: self.size
+    Label:
+        text: "L. " + root.p_precio
+        size_hint_x: 0.3
+        
+<AcercaScreen>:
+    name: 'acerca_de'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 10
+        spacing: 10
+        canvas.before:
+            Color:
+                rgba: 0.1, 0.1, 0.1, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        TextInput:
+            id: contenido_readme
+            readonly: True
+        Label:
+            text: "INFORMACIÓN DE LA COCINA"
+            size_hint_y: 0.1
+            bold: True
+            color: 1, 0.8, 0, 1
+
+        TextInput:
+            id: contenido_readme
+            text: ""
+            readonly: True
+            background_color: 0.15, 0.15, 0.15, 1
+            foreground_color: 1, 1, 1, 1
+            font_size: '14sp'
+
+        Button:
+            text: "VOLVER AL INICIO"
+            size_hint_y: 0.1
+            background_color: 0.8, 0.1, 0.1, 1
+            on_release: root.manager.current = 'welcome'

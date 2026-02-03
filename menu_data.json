@@ -1,0 +1,77 @@
+[
+    {
+        "nombre": "Spaghetti en Salsa Alfredo",
+        "precio": 120.00,
+        "categoria": "Comidas"
+    },
+    {
+        "nombre": "Sandwich de Queso y Huevo",
+        "precio": 100.00,
+        "categoria": "Comidas"
+    },
+    {
+        "nombre": "Sopa de Mariscos",
+        "precio": 220.00,
+        "categoria": "Comidas"
+    },
+    {
+        "nombre": "Pollo Asado al Carbón",
+        "precio": 160.00,
+        "categoria": "Comidas"
+    },
+    {
+        "nombre": "Chuleta de Cerdo con Tajadas",
+        "precio": 145.00,
+        "categoria": "Comidas"
+    },
+    {
+        "nombre": "Puyazo (Corte Especial)",
+        "precio": 350.00,
+        "categoria": "Comidas"
+    },
+    {
+        "nombre": "Coca Cola Personal",
+        "precio": 40.00,
+        "categoria": "Bebidas"
+    },
+    {
+        "nombre": "Jugo de Limón",
+        "precio": 50.00,
+        "categoria": "Bebidas"
+    },
+    {
+        "nombre": "Jugo de Sandía",
+        "precio": 50.00,
+        "categoria": "Bebidas"
+    },
+    {
+        "nombre": "Té Frío con Limón",
+        "precio": 35.00,
+        "categoria": "Bebidas"
+    },
+    {
+        "nombre": "Horchata Casera",
+        "precio": 45.00,
+        "categoria": "Bebidas"
+    },
+    {
+        "nombre": "Postre de Queso",
+        "precio": 25.00,
+        "categoria": "Postres"
+    },
+    {
+        "nombre": "Postre de Chocolate",
+        "precio": 25.00,
+        "categoria": "Postres"
+    },
+    {
+        "nombre": "Tres Leches",
+        "precio": 65.00,
+        "categoria": "Postres"
+    },
+    {
+        "nombre": "Flan de la Casa",
+        "precio": 40.00,
+        "categoria": "Postres"
+    }
+]
